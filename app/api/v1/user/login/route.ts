@@ -4,7 +4,7 @@ import { ValidationError } from "yup";
 import { createNewSession } from "@/utils/actions";
 import { database } from "@/utils/database";
 import { argon2verify } from "@/utils/encryption/argon2";
-import { builResponse, codes } from "@/utils/response";
+import { buildResponse, codes } from "@/utils/response";
 import type { PartialUser } from "@/utils/types";
 import { userLoginSchema } from "@/utils/validation";
 
@@ -14,22 +14,22 @@ export async function POST(req: NextRequest) {
     data = await userLoginSchema.validate(await req.json());
   } catch (e) {
     if (e instanceof ValidationError) {
-      return builResponse(400, codes.validError, {
+      return buildResponse(400, codes.validError, {
         msg: "Request validation failed",
         content: e.errors,
       });
     } else {
-      return builResponse(500, codes.unknown, { msg: "Unknown error" });
+      return buildResponse(500, codes.unknown, { msg: "Unknown error" });
     }
   }
 
   const userData = await database.user().select().where("email", data.email);
   if (userData.length === 0)
-    return builResponse(404, codes.notFound, { msg: "Email not registered" });
+    return buildResponse(404, codes.notFound, { msg: "Email not registered" });
 
   const matched = await argon2verify(userData[0].password, data.password);
   if (!matched)
-    return builResponse(403, codes.authError, { msg: "Invalid password" });
+    return buildResponse(403, codes.authError, { msg: "Invalid password" });
 
   await createNewSession(userData[0].id);
 
@@ -42,5 +42,5 @@ export async function POST(req: NextRequest) {
     flags: userData[0].flags,
   };
 
-  return builResponse(200, codes.ok, { content: user });
+  return buildResponse(200, codes.ok, { content: user });
 }

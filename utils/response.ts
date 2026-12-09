@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-export function builResponse<T>(
+export function buildResponse<T>(
   status: number,
   code: string,
   { msg, content }: { msg?: string; content?: T },
