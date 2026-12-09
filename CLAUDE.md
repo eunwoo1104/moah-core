@@ -24,9 +24,11 @@ There is no test suite.
 
 - Type-only imports must use `import type` (`@typescript-eslint/consistent-type-imports` is an error).
 - Imports are ordered by `@trivago/prettier-plugin-sort-imports`: builtins → third-party → `@/app` → `@/components` → `@/utils` → relative, separated by blank lines. Run `yarn format` rather than ordering by hand.
-- Use the `@/` path alias (repo root) for non-relative imports.
+- Use the `@/` path alias (maps to `src/`) for non-relative imports.
 
 ## Architecture
+
+All application code lives under `src/` (`src/app`, `src/components`, `src/utils`, `src/proxy.ts`); config files, `public/` and `database/` stay at the repo root. Source paths below are relative to `src/`.
 
 ### Database access
 `utils/database.ts` (server-only) exposes `database.<table>()` accessors returning typed Knex query builders (`database.user()`, `.session()`, `.node()`, `.media()`, `.tag()`). Row types (`*Table`) and enums/bitflags (`UserFlags`, `NodeTypes`, `MediaTypes`, `TagFlags`) are in `utils/types.ts` and must be kept in sync with `database/schema.sql` by hand. `knex` is listed in `serverExternalPackages` in `next.config.ts`.
