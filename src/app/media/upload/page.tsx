@@ -36,9 +36,9 @@ export default function MediaUpload() {
 
   return (
     <div>
-      <h1 className="font-bold text-2xl mb-2">Upload New Media</h1>
+      <h1 className="pt-8 pb-4">Upload New Media</h1>
       <form noValidate={true}>
-        <label className="bg-neutral-100 dark:bg-neutral-800 text-lg font-semibold p-3 inline-block rounded-md clickable">
+        <label className="level-2-bg font-semibold px-4 py-3 inline-block rounded-lg clickable">
           <p className="text-center">
             {media ? "Replace" : "Choose"} medias to upload...
           </p>
@@ -49,7 +49,7 @@ export default function MediaUpload() {
             {...register("media", { required: true })}
           />
         </label>
-        <div className="flex flex-row overflow-x-auto mt-5 space-x-3">
+        <div className="flex flex-row overflow-x-auto my-4 space-x-3">
           {media &&
             media.map((item, idx) => (
               <ImagePreview src={item.src} alt={item.alt} key={idx} />

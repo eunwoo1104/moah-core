@@ -95,18 +95,18 @@ export function LoginArea() {
           />
         )}
         <div className="flex flex-col-reverse md:flex-row items-center mt-2 space-x-0 md:space-x-2 space-y-1 md:space-y-0">
-          <div className="flex flex-row items-center space-x-2 text-neutral-400">
+          <div className="flex flex-row items-center space-x-2 subtext">
             <button className="clickable">Reset Password</button>
           </div>
           <div className="md:flex-1" />
           <Link
             href="/user/register"
-            className="clickable bg-neutral-100 dark:bg-neutral-800 rounded-lg py-1 w-full md:w-20 text-center"
+            className="clickable level-3-bg rounded-lg py-1 w-full md:w-20 text-center"
           >
             Register
           </Link>
           <input
-            className="clickable bg-neutral-100 dark:bg-neutral-800 rounded-lg py-1 w-full md:w-20 mb-2 md:mb-0"
+            className="clickable level-3-bg rounded-lg py-1 w-full md:w-20 mb-2 md:mb-0"
             type="submit"
             value="Login"
             disabled={submitDisabled}

@@ -11,6 +11,7 @@ body {
 
 @theme {
   --color-neutral-850: oklch(23.5% 0 none);
+  --color-neutral-150: oklch(93.5% 0 none);
   --color-lightcoral: #F08080;
   --color-cornflowerblue: #6495ED;
 }
@@ -32,41 +33,81 @@ body {
     @apply font-normal;
   }
 
-  input:not([type="submit"]), textarea, select {  /* label:has(input[type="file"]) */
-    @apply w-full box-border px-2 py-1 outline-none rounded-md border dark:border-gray-400 dark:focus:border-white dark:caret-white font-light focus:invalid:border-red-400;
+  input:not([type="submit"]), textarea, select {
+    @apply w-full box-border px-2 py-1 outline-none rounded-md border border-black dark:border-gray-400 dark:focus:border-white dark:caret-white font-light focus:invalid:border-red-400;
   }
 
   option {
     @apply bg-neutral-200 dark:bg-neutral-850;
   }
 
-  &::picker(select) {  /* not sure this works */
-    @apply rounded-md border;
+  h1 {
+    @apply text-4xl font-bold;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+  }
+
+  h4 {
+    @apply text-lg;
   }
 }
 
 @layer components {
   .clickable {
-    @apply hover:opacity-75 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition-opacity duration-200;
+    @apply not-dark:not-disabled:hover:bg-neutral-200 not-disabled:dark:hover:opacity-75 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 not-dark:transition-colors dark:transition-opacity duration-200;
   }
 
   .circle-icon {
     @apply rounded-full flex items-center justify-center;
   }
 
-  .content-ml {
-    @apply ml-8;
-  }
-
-  .content-mr {
-    @apply mr-8;
+  .divider {
+    @apply h-[1px] w-full bg-neutral-700;
   }
 
   .content-mt {
-    @apply mt-24;
+    @apply mt-[88px];
   }
 
   .content-pt {
-    @apply pt-24;
+    @apply pt-[88px];
+  }
+
+  .content-mx {
+    @apply mx-8 md:mx-20 lg:mx-44 xl:mx-52 2xl:mx-64;
+  }
+
+  .content-px {
+    @apply px-8 md:px-20 lg:px-44 xl:px-52 2xl:px-64;
+  }
+
+  .content-w-limit {
+    @apply mx-auto max-w-[100rem];
+  }
+
+  .level-1-bg {
+    @apply bg-white dark:bg-neutral-900 dark:text-white;
+  }
+
+  .level-2-bg {
+    @apply bg-gray-100 dark:bg-neutral-850;
+  }
+
+  .level-3-bg {
+    @apply bg-neutral-150 dark:bg-neutral-800;
+  }
+
+  .subtext {
+    @apply text-neutral-700 dark:text-neutral-400;
+  }
+
+  .subtext-2 {
+    @apply text-neutral-850 dark:text-neutral-300;
   }
 }

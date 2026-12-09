@@ -54,11 +54,9 @@ export default function Register() {
   };
 
   return (
-    <div className="w-full md:px-20 lg:px-44 xl:px-52 2xl:px-64">
-      <h1 className="text-left font-bold text-3xl pt-8 pb-1">
-        Register to MoAh
-      </h1>
-      <p className="font-light text-neutral-400 pb-4">
+    <div className="w-full">
+      <h1 className="text-left pt-8 pb-1">Register to MoAh</h1>
+      <p className="font-light subtext pb-4">
         Need help? Contact service manager.
       </p>
       <form
@@ -121,7 +119,7 @@ export default function Register() {
         {/* TODO: add ToS and Privacy Policy confirm */}
         {errorMsg && (
           <MessageBox
-            className="mt-5 clickable"
+            className="mt-4 clickable"
             type="error"
             title="Error while processing registration."
             onClick={() => setErrorMsg(null)}
@@ -130,7 +128,7 @@ export default function Register() {
           </MessageBox>
         )}
         <input
-          className="clickable bg-neutral-200 dark:bg-neutral-800 rounded-lg w-full py-3 mt-5"
+          className="clickable bg-neutral-200 dark:bg-neutral-800 rounded-lg w-full py-3 mt-4"
           type="submit"
           value="Register"
           disabled={submitDisabled}

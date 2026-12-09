@@ -31,7 +31,7 @@ export function SettingArea() {
 
   return (
     <HeaderArea className="md:w-64 space-y-2">
-      <div className="font-bold text-sm text-neutral-400 flex flex-row items-center space-x-1">
+      <div className="font-bold text-sm subtext flex flex-row items-center space-x-1">
         <div className="inline-block">{icons.theme}</div>
         <p>Theme Setting</p>
       </div>
@@ -50,6 +50,7 @@ export function SettingArea() {
       </div>
       <div className="flex flex-row justify-between items-center">
         <p>Use System Theme</p>
+        <div className="flex-1 w-4" />
         <Toggle
           value={selectedTheme === "system"}
           onClick={() =>

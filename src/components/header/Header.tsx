@@ -66,68 +66,78 @@ export default function Header() {
   return (
     <div>
       <div
-        className="fixed top-0 left-0 right-0 z-30 px-8 pb-6 pt-5 flex flex-row items-center transition-colors duration-300
+        className="fixed top-0 left-0 right-0 z-30 content-px py-6 transition-colors duration-300
         before:absolute before:inset-0 before:-z-10 before:backdrop-blur-xs
         before:mask-[linear-gradient(to_bottom,black_65%,transparent)]"
       >
-        <div className="flex flex-row items-center space-x-3">
-          <Link href="/" className="font-bold text-4xl clickable">
-            MoAh
-          </Link>
+        <div className="flex flex-row items-center content-w-limit">
+          <div className="flex flex-row items-center space-x-3">
+            <Link
+              href="/"
+              className="font-bold text-2xl clickable rounded-lg py-1"
+            >
+              MoAh
+            </Link>
+            <HeaderCircle
+              className="ml-2"
+              onClick={() => {
+                alert("Hello, World!");
+              }}
+            >
+              {icons.list}
+            </HeaderCircle>
+            <HeaderCircle>{icons.search}</HeaderCircle>
+          </div>
+          <div className="flex-1" />
           <HeaderCircle
-            className="ml-2"
-            onClick={() => {
-              alert("Hello, World!");
-            }}
+            className="md:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            ref={mobileMenuRef}
           >
-            {icons.list}
+            {icons.menu}
           </HeaderCircle>
-          <HeaderCircle>{icons.search}</HeaderCircle>
-        </div>
-        <div className="flex-1" />
-        <HeaderCircle
-          className="md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          ref={mobileMenuRef}
-        >
-          {icons.menu}
-        </HeaderCircle>
-        {/* TODO: animation on mobile menu open (probably need to completely change structure) */}
-        <div
-          className={`${mobileOpen || openArea ? "flex fixed top-0 right-0 mt-19 mr-8" : "hidden"}
+          {/* TODO: animation on mobile menu open (probably need to completely change structure) */}
+          <div
+            className={`${mobileOpen || openArea ? "flex fixed top-0 right-0 mt-19 mr-8" : "hidden"}
           md:static md:m-0 md:flex md:flex-row flex-col justify-center items-center space-y-3 md:space-y-0 md:space-x-3
           rounded-full md:bg-transparent transition-colors duration-300 backdrop-blur-xs md:backdrop-blur-none`}
-          ref={areaButtonRef}
-        >
-          <HeaderCircle onClick={() => changeAreaStatus("help")}>
-            {icons.help}
-          </HeaderCircle>
-          <HeaderCircle onClick={() => changeAreaStatus("setting")}>
-            {icons.setting}
-          </HeaderCircle>
-          <HeaderCircle onClick={() => changeAreaStatus("login")}>
-            {
-              sessionCtx?.user
-                ? icons.user
-                : icons.login /* TODO: show avatar if avatar is set */
-            }
-          </HeaderCircle>
+            ref={areaButtonRef}
+          >
+            <HeaderCircle onClick={() => changeAreaStatus("help")}>
+              {icons.help}
+            </HeaderCircle>
+            <HeaderCircle onClick={() => changeAreaStatus("setting")}>
+              {icons.setting}
+            </HeaderCircle>
+            <HeaderCircle onClick={() => changeAreaStatus("login")}>
+              {
+                sessionCtx?.user
+                  ? icons.user
+                  : icons.login /* TODO: show avatar if avatar is set */
+              }
+            </HeaderCircle>
+          </div>
         </div>
       </div>
-      <div ref={areaRef}>
-        <AnimatePresence>
-          {openArea === "help" ? (
-            <HelpArea />
-          ) : openArea === "setting" ? (
-            <SettingArea />
-          ) : openArea === "login" ? (
-            sessionCtx?.user ? (
-              <UserArea />
-            ) : (
-              <LoginArea />
-            )
-          ) : null}
-        </AnimatePresence>
+      <div
+        className="fixed top-0 left-0 right-0 z-30 mt-19 content-mx pointer-events-none"
+        ref={areaRef}
+      >
+        <div className="flex justify-end content-w-limit">
+          <AnimatePresence>
+            {openArea === "help" ? (
+              <HelpArea />
+            ) : openArea === "setting" ? (
+              <SettingArea />
+            ) : openArea === "login" ? (
+              sessionCtx?.user ? (
+                <UserArea />
+              ) : (
+                <LoginArea />
+              )
+            ) : null}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ export function UserArea() {
 
   if (!sessionCtx?.user) {
     return (
-      <HeaderArea>
+      <HeaderArea className="md:w-fit">
         <p>This should not open...</p>
       </HeaderArea>
     );
@@ -27,16 +27,16 @@ export function UserArea() {
   return (
     <HeaderArea className="md:w-96">
       <div className="flex flex-row items-center">
-        <div className="rounded-full bg-neutral-100 dark:bg-neutral-800 flex justify-center items-center w-12 h-12">
+        <div className="rounded-full level-3-bg flex justify-center items-center w-12 h-12">
           {icons.user /* TODO: show avatar image if set */}
         </div>
         <div className="ml-2">
           <p>{sessionCtx.user.nickname || sessionCtx.user.username}</p>
-          <p>@{sessionCtx.user.username}</p>
+          <p className="subtext">@{sessionCtx.user.username}</p>
         </div>
       </div>
       <button
-        className="clickable bg-neutral-100 dark:bg-neutral-800 rounded-lg py-1 w-full text-center mt-2"
+        className="clickable level-3-bg rounded-lg py-1 w-full text-center mt-2"
         onClick={logoutAction}
       >
         Logout

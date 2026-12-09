@@ -36,13 +36,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
       </head>
-      <body className="bg-white dark:bg-neutral-900 dark:text-white w-full min-h-screen font-normal text-base">
+      <body className="level-1-bg w-full min-h-screen font-normal text-base">
         <SessionProvider>
           <GlobalMessageProvider>
             {/* Header */}
             <Header />
             {/* Content */}
-            <div className="content-pt content-ml content-mr">{children}</div>
+            <div className="content-pt content-px">
+              <div className="content-w-limit">{children}</div>
+            </div>
           </GlobalMessageProvider>
         </SessionProvider>
       </body>

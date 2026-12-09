@@ -6,7 +6,7 @@ export function Toggle({ value, onClick, disabled }: ToggleProps) {
     <motion.button
       type="button"
       onClick={onClick}
-      className="w-14 h-8 p-1 rounded-full flex items-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      className="w-10 h-6 p-1 rounded-full flex items-center cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
       animate={{
         backgroundColor: value ? "#60a5fa" : "#a3a3a3",
         /* ? "var(--color-blue-400)"     // Disabled due to "not an animatable color" warning
@@ -16,8 +16,8 @@ export function Toggle({ value, onClick, disabled }: ToggleProps) {
       disabled={disabled}
     >
       <motion.div
-        className="w-6 h-6 rounded-full bg-white"
-        animate={{ x: value ? 24 : 0 }}
+        className="w-4 h-4 rounded-full bg-white"
+        animate={{ x: value ? 16 : 0 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
         whileTap={{ scale: 0.94 }}
       />
